@@ -29,11 +29,11 @@ export function Debounce() {
             search(e.target.value);
           }}
           placeholder="search..."
-          className="border border-gray-800 rounded-lg p-3 cursor-pointer w-[20%]"
+          className="text-gray-700 border rounded-lg p-3 cursor-pointer w-[86%]"
         />
         <div className="flex gap-x-6">
-          <p className="tracking-wide">result :</p>
-          <p className="tracking-wide">{result}</p>
+          <p className="tracking-wide text-gray-700">result :</p>
+          <p className="tracking-wide text-gray-700">{result}</p>
         </div>
       </div>
     </div>

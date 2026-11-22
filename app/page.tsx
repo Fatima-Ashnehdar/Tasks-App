@@ -6,12 +6,12 @@ import { PromiseAllSettled } from "./components/javascript/promiseAllSettled";
 
 export default function Home() {
   return (
-    <div className="flex flex-col gap-y-12 bg-zinc-100 h-screen justify-center px-[8%] py-[5%]">
-      <Closure />
-      <Debounce />
+    <div className="grid grid-cols-2 gap-y-12 bg-zinc-100 min-h-screen items-start px-[8%] py-[5%]">
       <ImmutableExample />
-      <EventLoop />
+      <Debounce />
       <PromiseAllSettled />
+      <EventLoop />
+      <Closure />
     </div>
   );
 }

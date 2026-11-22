@@ -1,29 +1,50 @@
 "use client";
 
+import { useState } from "react";
+
 export function EventLoop() {
-  console.log("Fatemeh");
+  const [results, setResults] = useState<string[]>([]);
 
-  setTimeout(() => {
-    console.log("timer 1");
-  }, 10);
+  const handleClick = () => {
+    setResults((prev) => [...prev, "Fatemeh"]);
 
-  Promise.resolve().then(() => {
-    console.log("promise 1");
-  });
+    setTimeout(() => {
+      setResults((prev) => [...prev, "timer 1"]);
+    }, 1000);
 
-  console.log("Ashnehdar");
+    Promise.resolve().then(() => {
+      setResults((prev) => [...prev, "Promise 1"]);
+    });
 
-  setTimeout(() => {
-    console.log("timer 2");
-  }, 10);
+    setResults((prev) => [...prev, "Ashnehdar"]);
 
-  Promise.resolve().then(() => {
-    console.log("promise 2");
-  });
+    setTimeout(() => {
+      setResults((prev) => [...prev, "timer 2"]);
+    }, 1000);
+
+    Promise.resolve().then(() => {
+      setResults((prev) => [...prev, "Promise 2"]);
+    });
+  };
+
   return (
-    <div className="flex items-center">
+    <div className="flex flex-col gap-y-3">
       <p className="text-lg text-gray-700 pr-4 tracking-wide">Event loop :</p>
-      <p className="text-lg text-gray-700 tracking-wide">console</p>
+      <div className="flex gap-x-7">
+        <button
+          onClick={handleClick}
+          className="cursor-pointer bg-blue-200 rounded-md py-1.5 px-3"
+        >
+          <p className="text-xs text-blue-700 tracking-wide">Update</p>
+        </button>
+        <div className="flex gap-x-4">
+          {results.map((result, index) => (
+            <p key={index} className="text-gray-700">
+              {result}
+            </p>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

@@ -3,6 +3,8 @@ import { Debounce } from "./components/javascript/debounce";
 import { EventLoop } from "./components/javascript/eventLoop";
 import { ImmutableExample } from "./components/javascript/immutableUpdate";
 import { PromiseAllSettled } from "./components/javascript/promiseAllSettled";
+import { AfterCounter } from "./components/third-task/after";
+import { BeforeCounter } from "./components/third-task/before";
 
 export default function Home() {
   return (
@@ -12,6 +14,10 @@ export default function Home() {
       <PromiseAllSettled />
       <EventLoop />
       <Closure />
+      <div className="col-span-2 grid grid-cols-2 gap-8">
+        <BeforeCounter />
+        <AfterCounter />
+      </div>
     </div>
   );
 }

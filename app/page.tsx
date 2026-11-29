@@ -1,3 +1,4 @@
+import { FourthTask } from "./components/fourth-task/fourthTask";
 import { Closure } from "./components/javascript/closure";
 import { Debounce } from "./components/javascript/debounce";
 import { EventLoop } from "./components/javascript/eventLoop";
@@ -14,10 +15,9 @@ export default function Home() {
       <PromiseAllSettled />
       <EventLoop />
       <Closure />
-      <div className="col-span-2 grid grid-cols-2 gap-8">
-        <BeforeCounter />
-        <AfterCounter />
-      </div>
+      <FourthTask />
+      <BeforeCounter />
+      <AfterCounter />
     </div>
   );
 }

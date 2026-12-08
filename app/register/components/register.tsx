@@ -15,7 +15,10 @@ export function Register() {
   const phoneInput = useRef<HTMLInputElement>(null);
 
   return (
-    <form className="flex flex-col gap-y-12 bg-white w-[30%] rounded-2xl px-10 py-12">
+    <form
+      onSubmit={(e) => e.preventDefault()}
+      className="flex flex-col gap-y-12 bg-white w-full max-w-md rounded-2xl px-4 py-12"
+    >
       <div className="flex flex-col gap-y-4">
         <p className="text-base text-gray-800">{mockRegister.title}</p>
         <p className="text-sm text-gray-800">{mockRegister.text}</p>
@@ -42,9 +45,10 @@ export function Register() {
                 phoneInput.current.focus();
               }
             }}
+            aria-label="Clear phone number"
             type="button"
             variant={"ghost"}
-            className="absolute top-8.5 right-1"
+            className="absolute top-8.5 right-1 cursor-pointer"
           >
             <X className="size-4" />
           </Button>

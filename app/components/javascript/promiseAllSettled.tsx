@@ -20,14 +20,14 @@ export function PromiseAllSettled() {
       <p className="text-lg text-gray-700 pr-4 tracking-wide">
         Promise.allSettled :
       </p>
-      <div className="flex items-center gap-x-7">
+      <div className="flex flex-col gap-y-3 sm:flex-row sm:items-center sm:gap-x-7">
         <button
           onClick={handleClick}
-          className="cursor-pointer bg-blue-200 rounded-md py-1.5 px-3"
+          className="cursor-pointer bg-blue-200 rounded-md py-1.5 px-3 w-fit"
         >
           <p className="text-xs text-blue-700 tracking-wide">Update Results</p>
         </button>
-        <div className="flex gap-x-9">
+        <div className="flex flex-wrap gap-3">
           {results.map((result, index) => (
             <div key={index}>
               <p
